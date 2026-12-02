@@ -1,0 +1,42 @@
+[
+  {
+    "why": "Plain city address",
+    "street": "1001 I St", "city": "Sacramento", "zip": "95814",
+    "expect": {"jurisdiction": "SACRAMENTO", "county": "SACRAMENTO", "flags": []}
+  },
+  {
+    "why": "Mailing city is Los Angeles, but the address is in unincorporated East Los Angeles",
+    "street": "4801 E 3rd St", "city": "Los Angeles", "zip": "90022",
+    "expect": {"jurisdiction": "UNINCORPORATED AREA-LOS ANGELES", "county": "LOS ANGELES", "flags": ["postal_city_differs"]}
+  },
+  {
+    "why": "Marina del Rey is a mailing city, not an incorporated one",
+    "street": "4111 Admiralty Way", "city": "Marina Del Rey", "zip": "90292",
+    "expect": {"jurisdiction": "UNINCORPORATED AREA-LOS ANGELES", "county": "LOS ANGELES", "flags": ["postal_city_differs"]}
+  },
+  {
+    "why": "Mailing city is Los Angeles, but the address is in West Hollywood, which has a higher rate",
+    "street": "8500 Sunset Blvd", "city": "Los Angeles", "zip": "90069",
+    "expect": {"jurisdiction": "WEST HOLLYWOOD", "county": "LOS ANGELES", "flags": ["postal_city_differs"]}
+  },
+  {
+    "why": "City and county are the same jurisdiction",
+    "street": "1 Dr Carlton B Goodlett Pl", "city": "San Francisco", "zip": "94102",
+    "expect": {"jurisdiction": "SAN FRANCISCO", "county": "SAN FRANCISCO", "flags": []}
+  },
+  {
+    "why": "Made-up address: CDTFA's own geocoder matches it to Bakersfield with high confidence",
+    "street": "1 Nowhere Rd", "city": "Fakeville", "zip": "99999",
+    "expect": {"error": "AddressNotFoundError"}
+  },
+  {
+    "why": "PO boxes have no location",
+    "street": "PO Box 123", "city": "Sacramento", "zip": "95812",
+    "expect": {"error": "InvalidAddressError"}
+  },
+  {
+    "why": "Outside California",
+    "street": "1 E 1st St", "city": "Reno", "zip": "89501",
+    "expect": {"error": "NotInCaliforniaError"}
+  }
+]

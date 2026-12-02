@@ -1,0 +1,547 @@
+location,rate,county,type
+Adelanto,0.0775,San Bernardino,city
+Agoura Hills,0.1025,Los Angeles,city
+Alameda,0.1075,Alameda,city
+Alameda County,0.1025,Alameda,county
+Albany,0.1075,Alameda,city
+Alhambra,0.11,Los Angeles,city
+Aliso Viejo,0.0775,Orange,city
+Alpine County,0.0725,Alpine,county
+Alturas,0.0725,Modoc,city
+Amador City,0.08,Amador,city
+Amador County,0.0775,Amador,county
+American Canyon,0.0775,Napa,city
+Anaheim,0.0775,Orange,city
+Anderson,0.0775,Shasta,city
+Angels Camp,0.0875,Calaveras,city
+Antioch,0.0975,Contra Costa,city
+Apple Valley,0.0875,San Bernardino,city
+Arcadia,0.11,Los Angeles,city
+Arcata,0.1025,Humboldt,city
+Arroyo Grande,0.0875,San Luis Obispo,city
+Artesia,0.11,Los Angeles,city
+Arvin,0.0825,Kern,city
+Atascadero,0.0875,San Luis Obispo,city
+Atherton,0.09375,San Mateo,city
+Atwater,0.0875,Merced,city
+Auburn,0.0725,Placer,city
+Avalon,0.1075,Los Angeles,city
+Avenal,0.0825,Kings,city
+Azusa,0.1125,Los Angeles,city
+Bakersfield,0.0825,Kern,city
+Baldwin Park,0.11,Los Angeles,city
+Banning,0.0775,Riverside,city
+Barstow,0.0875,San Bernardino,city
+Beaumont,0.0775,Riverside,city
+Bell,0.1125,Los Angeles,city
+Bellflower,0.11,Los Angeles,city
+Bell Gardens,0.1125,Los Angeles,city
+Belmont,0.09875,San Mateo,city
+Belvedere,0.0825,Marin,city
+Benicia,0.09625,Solano,city
+Berkeley,0.1025,Alameda,city
+Beverly Hills,0.1025,Los Angeles,city
+Big Bear Lake,0.0775,San Bernardino,city
+Biggs,0.0825,Butte,city
+Bishop,0.0875,Inyo,city
+Blue Lake,0.0975,Humboldt,city
+Blythe,0.0875,Riverside,city
+Bradbury,0.1025,Los Angeles,city
+Brawley,0.0875,Imperial,city
+Brea,0.0775,Orange,city
+Brentwood,0.0875,Contra Costa,city
+Brisbane,0.09875,San Mateo,city
+Buellton,0.0775,Santa Barbara,city
+Buena Park,0.0875,Orange,city
+Burbank,0.11,Los Angeles,city
+Burlingame,0.09625,San Mateo,city
+Butte County,0.0825,Butte,county
+Calabasas,0.1125,Los Angeles,city
+Calaveras County,0.0825,Calaveras,county
+Calexico,0.0825,Imperial,city
+California City,0.0825,Kern,city
+Calimesa,0.0775,Riverside,city
+Calipatria,0.0775,Imperial,city
+Calistoga,0.0775,Napa,city
+Camarillo,0.0725,Ventura,city
+Campbell,0.105,Santa Clara,city
+Canyon Lake,0.0775,Riverside,city
+Capitola,0.0925,Santa Cruz,city
+Carlsbad,0.0775,San Diego,city
+Carmel-by-the-Sea,0.0925,Monterey,city
+Carpinteria,0.09,Santa Barbara,city
+Carson,0.11,Los Angeles,city
+Cathedral City,0.0925,Riverside,city
+Ceres,0.08375,Stanislaus,city
+Cerritos,0.1025,Los Angeles,city
+Chico,0.0925,Butte,city
+Chino,0.0875,San Bernardino,city
+Chino Hills,0.0775,San Bernardino,city
+Chowchilla,0.0875,Madera,city
+Chula Vista,0.0875,San Diego,city
+Citrus Heights,0.0775,Sacramento,city
+City of Commerce,0.1125,Los Angeles,city
+City of Industry,0.1025,Los Angeles,city
+Claremont,0.1025,Los Angeles,city
+Clayton,0.0875,Contra Costa,city
+Clearlake,0.0875,Lake,city
+Cloverdale,0.1,Sonoma,city
+Clovis,0.08975,Fresno,city
+Coachella,0.0875,Riverside,city
+Coalinga,0.08975,Fresno,city
+Colfax,0.0725,Placer,city
+Colma,0.09875,San Mateo,city
+Colton,0.0875,San Bernardino,city
+Colusa,0.0875,Colusa,city
+Colusa County,0.0775,Colusa,county
+Compton,0.1125,Los Angeles,city
+Concord,0.0975,Contra Costa,city
+Contra Costa County,0.0875,Contra Costa,county
+Corcoran,0.0825,Kings,city
+Corning,0.0775,Tehama,city
+Corona,0.0875,Riverside,city
+Coronado,0.0775,San Diego,city
+Corte Madera,0.09,Marin,city
+Costa Mesa,0.0775,Orange,city
+Cotati,0.1025,Sonoma,city
+Covina,0.1125,Los Angeles,city
+Crescent City,0.0825,Del Norte,city
+Cudahy,0.11,Los Angeles,city
+Culver City,0.1125,Los Angeles,city
+Cupertino,0.0975,Santa Clara,city
+Cypress,0.0775,Orange,city
+Daly City,0.09875,San Mateo,city
+Dana Point,0.0775,Orange,city
+Danville,0.0875,Contra Costa,city
+Davis,0.0925,Yolo,city
+Delano,0.0825,Kern,city
+Del Mar,0.0875,San Diego,city
+Del Norte County,,Del Norte,county
+Del Norte County Unincorporated Area,0.0825,Del Norte,county
+Del Rey Oaks,0.0925,Monterey,city
+Desert Hot Springs,0.0875,Riverside,city
+Diamond Bar,0.1025,Los Angeles,city
+Dinuba,0.085,Tulare,city
+Dixon,0.08375,Solano,city
+Dorris,0.0725,Siskiyou,city
+Dos Palos,0.0825,Merced,city
+Downey,0.11,Los Angeles,city
+Duarte,0.11,Los Angeles,city
+Dublin,0.1025,Alameda,city
+Dunsmuir,0.0825,Siskiyou,city
+East Palo Alto,0.09875,San Mateo,city
+Eastvale,0.0775,Riverside,city
+El Cajon,0.0825,San Diego,city
+El Centro,0.0825,Imperial,city
+El Cerrito,0.1025,Contra Costa,city
+El Dorado County,0.0725,El Dorado,county
+Elk Grove,0.0875,Sacramento,city
+El Monte,0.11,Los Angeles,city
+El Segundo,0.1075,Los Angeles,city
+Emeryville,0.105,Alameda,city
+Encinitas,0.0775,San Diego,city
+Escalon,0.0875,San Joaquin,city
+Escondido,0.0875,San Diego,city
+Etna,0.0725,Siskiyou,city
+Eureka,0.1025,Humboldt,city
+Exeter,0.0875,Tulare,city
+Fairfax,0.09,Marin,city
+Fairfield,0.08375,Solano,city
+Farmersville,0.0875,Tulare,city
+Ferndale,0.095,Humboldt,city
+Fillmore,0.0725,Ventura,city
+Firebaugh,0.07975,Fresno,city
+Folsom,0.0775,Sacramento,city
+Fontana,0.0875,San Bernardino,city
+Fort Bragg,0.0925,Mendocino,city
+Fort Jones,0.0725,Siskiyou,city
+Fortuna,0.095,Humboldt,city
+Foster City,0.09375,San Mateo,city
+Fountain Valley,0.0875,Orange,city
+Fowler,0.08975,Fresno,city
+Fremont,0.1025,Alameda,city
+Fresno,0.0835,Fresno,city
+Fresno County,0.07975,Fresno,county
+Fullerton,0.0775,Orange,city
+Galt,0.0925,Sacramento,city
+Gardena,0.1125,Los Angeles,city
+Garden Grove,0.0875,Orange,city
+Gilroy,0.0975,Santa Clara,city
+Glendale,0.11,Los Angeles,city
+Glendora,0.1125,Los Angeles,city
+Glenn County,0.0725,Glenn,county
+Goleta,0.0875,Santa Barbara,city
+Gonzales,0.0875,Monterey,city
+Grand Terrace,0.0775,San Bernardino,city
+Grass Valley,0.08875,Nevada,city
+Greenfield,0.095,Monterey,city
+Gridley,0.0825,Butte,city
+Grover Beach,0.0875,San Luis Obispo,city
+Guadalupe,0.0875,Santa Barbara,city
+Gustine,0.0825,Merced,city
+Half Moon Bay,0.09875,San Mateo,city
+Hanford,0.0825,Kings,city
+Hawaiian Gardens,0.11,Los Angeles,city
+Hawthorne,0.11,Los Angeles,city
+Hayward,0.1075,Alameda,city
+Healdsburg,0.0975,Sonoma,city
+Hemet,0.0875,Riverside,city
+Hercules,0.0925,Contra Costa,city
+Hermosa Beach,0.1025,Los Angeles,city
+Hesperia,0.0775,San Bernardino,city
+Hidden Hills,0.1025,Los Angeles,city
+Highland,0.0775,San Bernardino,city
+Hillsborough,0.09375,San Mateo,city
+Hollister,0.0925,San Benito,city
+Holtville,0.0775,Imperial,city
+Hughson,0.07875,Stanislaus,city
+Humboldt County,0.0875,Humboldt,county
+Huntington Beach,0.0775,Orange,city
+Huntington Park,0.11,Los Angeles,city
+Huron,0.08975,Fresno,city
+Imperial,0.0775,Imperial,city
+Imperial Beach,0.0875,San Diego,city
+Imperial County,0.0775,Imperial,county
+Indian Wells,0.0775,Riverside,city
+Indio,0.0875,Riverside,city
+Inglewood,0.1075,Los Angeles,city
+Inyo County,0.0775,Inyo,county
+Ione,0.0775,Amador,city
+Irvine,0.0775,Orange,city
+Irwindale,0.1125,Los Angeles,city
+Isleton,0.0875,Sacramento,city
+Jackson,0.0775,Amador,city
+Jurupa Valley,0.0775,Riverside,city
+Kerman,0.08975,Fresno,city
+Kern County,,Kern,county
+Kern County Unincorporated Area,0.0825,Kern,county
+King City,0.0875,Monterey,city
+Kingsburg,0.08975,Fresno,city
+Kings County,0.0725,Kings,county
+La Cañada Flintridge,0.11,Los Angeles,city
+Lafayette,0.0925,Contra Costa,city
+Laguna Beach,0.0775,Orange,city
+Laguna Hills,0.0775,Orange,city
+Laguna Niguel,0.0775,Orange,city
+Laguna Woods,0.0775,Orange,city
+La Habra,0.0875,Orange,city
+La Habra Heights,0.1025,Los Angeles,city
+Lake County,0.0725,Lake,county
+Lake Elsinore,0.0875,Riverside,city
+Lake Forest,0.0775,Orange,city
+Lakeport,0.0875,Lake,city
+Lakewood,0.11,Los Angeles,city
+La Mesa,0.085,San Diego,city
+La Mirada,0.1025,Los Angeles,city
+Lancaster,0.1175,Los Angeles,city
+La Palma,0.0875,Orange,city
+La Puente,0.1075,Los Angeles,city
+La Quinta,0.0875,Riverside,city
+Larkspur,0.0925,Marin,city
+Lassen County,0.0725,Lassen,county
+Lathrop,0.0875,San Joaquin,city
+La Verne,0.11,Los Angeles,city
+Lawndale,0.11,Los Angeles,city
+Lemon Grove,0.0875,San Diego,city
+Lemoore,0.0825,Kings,city
+Lincoln,0.0725,Placer,city
+Lindsay,0.0875,Tulare,city
+Live Oak,0.0725,Sutter,city
+Livermore,0.1025,Alameda,city
+Livingston,0.0875,Merced,city
+Lodi,0.0825,San Joaquin,city
+Loma Linda,0.0775,San Bernardino,city
+Lomita,0.1125,Los Angeles,city
+Lompoc,0.0875,Santa Barbara,city
+Long Beach,0.11,Los Angeles,city
+Loomis,0.075,Placer,city
+Los Alamitos,0.0925,Orange,city
+Los Altos,0.0975,Santa Clara,city
+Los Altos Hills,0.0975,Santa Clara,city
+Los Angeles,0.1025,Los Angeles,city
+Los Angeles County,0.1025,Los Angeles,county
+Los Banos,0.0875,Merced,city
+Los Gatos,0.09875,Santa Clara,city
+Loyalton,0.0725,Sierra,city
+Lynwood,0.1125,Los Angeles,city
+Madera,0.0825,Madera,city
+Madera County,0.0775,Madera,county
+Malibu,0.1075,Los Angeles,city
+Mammoth Lakes,0.0775,Mono,city
+Manhattan Beach,0.1075,Los Angeles,city
+Manteca,0.09,San Joaquin,city
+Maricopa,0.0825,Kern,city
+Marina,0.0925,Monterey,city
+Marin County,0.0825,Marin,county
+Mariposa County,0.0825,Mariposa,county
+Martinez,0.0975,Contra Costa,city
+Marysville,0.0825,Yuba,city
+Maywood,0.1025,Los Angeles,city
+McFarland,0.0925,Kern,city
+Mendocino County,0.07875,Mendocino,county
+Mendota,0.09225,Fresno,city
+Menifee,0.0875,Riverside,city
+Menlo Park,0.09375,San Mateo,city
+Merced,0.0825,Merced,city
+Merced County,0.0775,Merced,county
+Millbrae,0.09375,San Mateo,city
+Mill Valley,0.0925,Marin,city
+Milpitas,0.1,Santa Clara,city
+Mission Viejo,0.0775,Orange,city
+Modesto,0.08875,Stanislaus,city
+Modoc County,0.0725,Modoc,county
+Mono County,0.0725,Mono,county
+Monrovia,0.11,Los Angeles,city
+Montague,0.0725,Siskiyou,city
+Montclair,0.09,San Bernardino,city
+Montebello,0.11,Los Angeles,city
+Monterey,0.0925,Monterey,city
+Monterey County,,Monterey,county
+Monterey County Unincorporated Area,0.0875,Monterey,county
+Monterey Park,0.11,Los Angeles,city
+Monte Sereno,0.0975,Santa Clara,city
+Moorpark,0.0725,Ventura,city
+Moraga,0.0975,Contra Costa,city
+Moreno Valley,0.0875,Riverside,city
+Morgan Hill,0.0975,Santa Clara,city
+Morro Bay,0.0875,San Luis Obispo,city
+Mountain House,0.0775,San Joaquin,city
+Mountain View,0.0975,Santa Clara,city
+Mount Shasta,0.075,Siskiyou,city
+Murrieta,0.0875,Riverside,city
+Napa,0.0875,Napa,city
+Napa County,0.0775,Napa,county
+National City,0.0875,San Diego,city
+Needles,0.0775,San Bernardino,city
+Nevada City,0.08875,Nevada,city
+Nevada County,0.075,Nevada,county
+Newark,0.1075,Alameda,city
+Newman,0.07875,Stanislaus,city
+Newport Beach,0.0775,Orange,city
+Norco,0.0875,Riverside,city
+Norwalk,0.11,Los Angeles,city
+Novato,0.0925,Marin,city
+Oakdale,0.08375,Stanislaus,city
+Oakland,0.1075,Alameda,city
+Oakley,0.0875,Contra Costa,city
+Oceanside,0.0825,San Diego,city
+Ojai,0.0725,Ventura,city
+Ontario,0.0875,San Bernardino,city
+Orange,0.0775,Orange,city
+Orange County,0.0775,Orange,county
+Orange Cove,0.07975,Fresno,city
+Orinda,0.0975,Contra Costa,city
+Orland,0.0825,Glenn,city
+Oroville,0.0925,Butte,city
+Oxnard,0.0925,Ventura,city
+Pacifica,0.09875,San Mateo,city
+Pacific Grove,0.0925,Monterey,city
+Palmdale,0.1175,Los Angeles,city
+Palm Desert,0.0875,Riverside,city
+Palm Springs,0.0925,Riverside,city
+Palo Alto,0.0975,Santa Clara,city
+Palos Verdes Estates,0.1025,Los Angeles,city
+Paradise,0.0875,Butte,city
+Paramount,0.11,Los Angeles,city
+Parlier,0.08975,Fresno,city
+Pasadena,0.11,Los Angeles,city
+Paso Robles,0.0875,San Luis Obispo,city
+Patterson,0.07875,Stanislaus,city
+Perris,0.0875,Riverside,city
+Petaluma,0.1025,Sonoma,city
+Pico Rivera,0.1125,Los Angeles,city
+Piedmont,0.1025,Alameda,city
+Pinole,0.1025,Contra Costa,city
+Pismo Beach,0.0825,San Luis Obispo,city
+Pittsburg,0.0925,Contra Costa,city
+Placentia,0.0875,Orange,city
+Placer County,0.0725,Placer,county
+Placerville,0.0825,El Dorado,city
+Pleasant Hill,0.0925,Contra Costa,city
+Pleasanton,0.1025,Alameda,city
+Plumas County,0.0725,Plumas,county
+Plymouth,0.0775,Amador,city
+Point Arena,0.0925,Mendocino,city
+Pomona,0.11,Los Angeles,city
+Porterville,0.0925,Tulare,city
+Port Hueneme,0.0875,Ventura,city
+Portola,0.0725,Plumas,city
+Portola Valley,0.09375,San Mateo,city
+Poway,0.0775,San Diego,city
+Rancho Cordova,0.0875,Sacramento,city
+Rancho Cucamonga,0.0775,San Bernardino,city
+Rancho Mirage,0.0775,Riverside,city
+Rancho Palos Verdes,0.1025,Los Angeles,city
+Rancho Santa Margarita,0.0775,Orange,city
+Red Bluff,0.085,Tehama,city
+Redding,0.0725,Shasta,city
+Redlands,0.0875,San Bernardino,city
+Redondo Beach,0.1025,Los Angeles,city
+Redwood City,0.09875,San Mateo,city
+Reedley,0.09225,Fresno,city
+Rialto,0.0775,San Bernardino,city
+Richmond,0.0975,Contra Costa,city
+Ridgecrest,0.0925,Kern,city
+Rio Dell,0.095,Humboldt,city
+Rio Vista,0.09125,Solano,city
+Ripon,0.0775,San Joaquin,city
+Riverbank,0.07875,Stanislaus,city
+Riverside,0.0875,Riverside,city
+Riverside County,0.0775,Riverside,county
+Rocklin,0.0725,Placer,city
+Rohnert Park,0.0975,Sonoma,city
+Rolling Hills,0.1025,Los Angeles,city
+Rolling Hills Estates,0.1025,Los Angeles,city
+Rosemead,0.1025,Los Angeles,city
+Roseville,0.0775,Placer,city
+Ross,0.0825,Marin,city
+Sacramento,0.0875,Sacramento,city
+Sacramento County,0.0775,Sacramento,county
+Salinas,0.0925,Monterey,city
+San Anselmo,0.0925,Marin,city
+San Benito County,0.0825,San Benito,county
+San Bernardino,0.0875,San Bernardino,city
+San Bernardino County,0.0775,San Bernardino,county
+San Bruno,0.09875,San Mateo,city
+San Carlos,0.09375,San Mateo,city
+San Clemente,0.0775,Orange,city
+Sand City,0.0925,Monterey,city
+San Diego,0.0775,San Diego,city
+San Diego County,0.0775,San Diego,county
+San Dimas,0.1025,Los Angeles,city
+San Fernando,0.11,Los Angeles,city
+San Francisco,0.08625,San Francisco,city
+San Francisco County,0.08625,San Francisco,county
+San Gabriel,0.11,Los Angeles,city
+Sanger,0.08725,Fresno,city
+San Jacinto,0.0875,Riverside,city
+San Joaquin,0.07975,Fresno,city
+San Joaquin County,0.0775,San Joaquin,county
+San Jose,0.1,Santa Clara,city
+San Juan Bautista,0.09,San Benito,city
+San Juan Capistrano,0.0775,Orange,city
+San Leandro,0.1075,Alameda,city
+San Luis Obispo,0.0875,San Luis Obispo,city
+San Luis Obispo County,0.0725,San Luis Obispo,county
+San Marcos,0.0875,San Diego,city
+San Marino,0.1125,Los Angeles,city
+San Mateo,0.09625,San Mateo,city
+San Mateo County,0.09375,San Mateo,county
+San Pablo,0.095,Contra Costa,city
+San Rafael,0.0925,Marin,city
+San Ramon,0.0975,Contra Costa,city
+Santa Ana,0.0925,Orange,city
+Santa Barbara,0.0925,Santa Barbara,city
+Santa Barbara County,0.0775,Santa Barbara,county
+Santa Clara,0.0975,Santa Clara,city
+Santa Clara County,0.0975,Santa Clara,county
+Santa Clarita,0.1025,Los Angeles,city
+Santa Cruz,0.0975,Santa Cruz,city
+Santa Cruz County,,Santa Cruz,county
+Santa Cruz County Unincorporated Area,0.095,Santa Cruz,county
+Santa Fe Springs,0.115,Los Angeles,city
+Santa Maria,0.0875,Santa Barbara,city
+Santa Monica,0.1125,Los Angeles,city
+Santa Paula,0.0925,Ventura,city
+Santa Rosa,0.1,Sonoma,city
+Santee,0.0775,San Diego,city
+Saratoga,0.0975,Santa Clara,city
+Sausalito,0.0925,Marin,city
+Scotts Valley,0.0975,Santa Cruz,city
+Seal Beach,0.0925,Orange,city
+Seaside,0.0925,Monterey,city
+Sebastopol,0.105,Sonoma,city
+Selma,0.08475,Fresno,city
+Shafter,0.0725,Kern,city
+Shasta County,0.0725,Shasta,county
+Shasta Lake,0.0725,Shasta,city
+Sierra County,0.0725,Sierra,county
+Sierra Madre,0.11,Los Angeles,city
+Signal Hill,0.11,Los Angeles,city
+Simi Valley,0.0725,Ventura,city
+Siskiyou County,0.0725,Siskiyou,county
+Solana Beach,0.0875,San Diego,city
+Solano County,0.07375,Solano,county
+Soledad,0.0925,Monterey,city
+Solvang,0.0875,Santa Barbara,city
+Sonoma,0.1025,Sonoma,city
+Sonoma County,0.0925,Sonoma,county
+Sonora,0.0875,Tuolumne,city
+South El Monte,0.1125,Los Angeles,city
+South Gate,0.1125,Los Angeles,city
+South Lake Tahoe,0.0875,El Dorado,city
+South Pasadena,0.11,Los Angeles,city
+South San Francisco,0.09875,San Mateo,city
+Stanislaus County,0.07875,Stanislaus,county
+Stanton,0.0875,Orange,city
+St. Helena,0.0825,Napa,city
+Stockton,0.09,San Joaquin,city
+Suisun City,0.09125,Solano,city
+Sunnyvale,0.0975,Santa Clara,city
+Susanville,0.0825,Lassen,city
+Sutter County,0.0725,Sutter,county
+Sutter Creek,0.0875,Amador,city
+Taft,0.0825,Kern,city
+Tehachapi,0.0825,Kern,city
+Tehama,0.0725,Tehama,city
+Tehama County,0.0725,Tehama,county
+Temecula,0.0875,Riverside,city
+Temple City,0.11,Los Angeles,city
+Thousand Oaks,0.0725,Ventura,city
+Tiburon,0.0825,Marin,city
+Torrance,0.1075,Los Angeles,city
+Tracy,0.0825,San Joaquin,city
+Trinidad,0.095,Humboldt,city
+Trinity County,0.0725,Trinity,county
+Truckee,0.09,Nevada,city
+Tulare,0.0825,Tulare,city
+Tulare County,0.0775,Tulare,county
+Tulelake,0.0725,Siskiyou,city
+Tuolumne County,0.0725,Tuolumne,county
+Turlock,0.08625,Stanislaus,city
+Tustin,0.0775,Orange,city
+Twentynine Palms,0.0775,San Bernardino,city
+Ukiah,0.08875,Mendocino,city
+Union City,0.1075,Alameda,city
+Upland,0.0775,San Bernardino,city
+Vacaville,0.08125,Solano,city
+Vallejo,0.0925,Solano,city
+Ventura,0.0775,Ventura,city
+Ventura County,0.0725,Ventura,county
+Vernon,0.11,Los Angeles,city
+Victorville,0.0875,San Bernardino,city
+Villa Park,0.0775,Orange,city
+Visalia,0.085,Tulare,city
+Vista,0.0825,San Diego,city
+Walnut,0.1025,Los Angeles,city
+Walnut Creek,0.0925,Contra Costa,city
+Wasco,0.0825,Kern,city
+Waterford,0.07875,Stanislaus,city
+Watsonville,0.0975,Santa Cruz,city
+Weed,0.075,Siskiyou,city
+West Covina,0.1025,Los Angeles,city
+West Hollywood,0.11,Los Angeles,city
+Westlake Village,0.1025,Los Angeles,city
+Westminster,0.0925,Orange,city
+Westmorland,0.0775,Imperial,city
+West Sacramento,0.0925,Yolo,city
+Wheatland,0.0775,Yuba,city
+Whittier,0.11,Los Angeles,city
+Wildomar,0.0875,Riverside,city
+Williams,0.0825,Colusa,city
+Willits,0.09125,Mendocino,city
+Willows,0.0875,Glenn,city
+Windsor,0.0925,Sonoma,city
+Winters,0.0825,Yolo,city
+Woodlake,0.0875,Tulare,city
+Woodland,0.08,Yolo,city
+Woodside,0.09375,San Mateo,city
+Yolo County,0.0725,Yolo,county
+Yorba Linda,0.0775,Orange,city
+Yountville,0.0775,Napa,city
+Yreka,0.0875,Siskiyou,city
+Yuba City,0.0725,Sutter,city
+Yuba County,,Yuba,county
+Yuba County Unincorporated Area,0.0825,Yuba,county
+Yucaipa,0.0875,San Bernardino,city
+Yucca Valley,0.0875,San Bernardino,city

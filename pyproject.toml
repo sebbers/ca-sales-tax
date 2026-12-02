@@ -1,0 +1,69 @@
+[project]
+name = "ca-sales-tax"
+version = "0.1.0"
+description = "California sales and use tax rates by address, checked against an independent geocoder, with cent-safe tax and refund math."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Sebastian Roeder" }]
+keywords = ["sales tax", "california", "cdtfa", "tax rates", "geocoding"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Typing :: Typed",
+]
+dependencies = ["httpx>=0.27"]
+
+[project.urls]
+Repository = "https://github.com/sebbers/ca-sales-tax"
+Issues = "https://github.com/sebbers/ca-sales-tax/issues"
+
+[project.scripts]
+ca-sales-tax = "ca_sales_tax.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.24",
+  "hypothesis>=6.100",
+  "respx>=0.21",
+  "mypy>=1.11",
+  "ruff>=0.6",
+]
+build = ["openpyxl>=3.1"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["sources", ".github"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: calls the real CDTFA and Census services (run with -m live)"]
+addopts = "-m 'not live'"
+
+[tool.mypy]
+strict = true
+files = ["src", "tests", "scripts"]
+
+[[tool.mypy.overrides]]
+module = ["openpyxl", "respx"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
