@@ -47,11 +47,11 @@ from ca_sales_tax import TaxRateLookup
 with TaxRateLookup() as lookup:
     result = lookup.address("4801 E 3rd St", city="Los Angeles", zip_code="90022")
 
-result.rate                       # Decimal('0.1025')
-result.jurisdiction.name          # 'UNINCORPORATED AREA-LOS ANGELES'
-result.jurisdiction.tax_area_code # '19998D290000'  (what you report the sale under)
-result.verified                   # True
-result.flags                      # {Flag.POSTAL_CITY_DIFFERS}
+result.rate  # Decimal('0.1025')
+result.jurisdiction.name  # 'UNINCORPORATED AREA-LOS ANGELES'
+result.jurisdiction.tax_area_code  # '19998D290000'  (what you report the sale under)
+result.verified  # True
+result.flags  # {Flag.POSTAL_CITY_DIFFERS}
 ```
 
 How `address()` gets there:
@@ -82,8 +82,8 @@ which carries CDTFA's guess in `.cdtfa_guess` for you to inspect.
 
 ```python
 TaxRateLookup(
-    geocoder=MyGeocoder(),   # anything with .geocode(street, city, zip_code, state) -> GeocodeMatch | None
-    fallback=True,           # use the published table if CDTFA is unreachable
+    geocoder=MyGeocoder(),  # anything with .geocode(street, city, zip_code, state) -> GeocodeMatch | None
+    fallback=True,  # use the published table if CDTFA is unreachable
 )
 ```
 
@@ -99,9 +99,9 @@ The package ships CDTFA's published city and county rate tables, one per rate ch
 from datetime import date
 from ca_sales_tax import RateTable
 
-RateTable.load(date(2027, 1, 1)).city("Bell").rate             # Decimal('0.1125')
-RateTable.load(date(2026, 12, 1)).city("Bell").rate            # Decimal('0.1025')
-RateTable.load().unincorporated("Kern").rate                   # Decimal('0.0825')
+RateTable.load(date(2027, 1, 1)).city("Bell").rate  # Decimal('0.1125')
+RateTable.load(date(2026, 12, 1)).city("Bell").rate  # Decimal('0.1025')
+RateTable.load().unincorporated("Kern").rate  # Decimal('0.0825')
 ```
 
 Use it for a known city, or for rates that take effect on a future date (the API returns
@@ -125,11 +125,11 @@ order_tax(["0.05", "0.05", "0.05"], rate="0.10")
 order_tax(["60.00", "40.00"], rate="0.10", discount="10.00")
 
 # Split a tax-included price.
-split_inclusive("10.88", rate="0.0875")      # Split(price=Decimal('10.00'), tax=Decimal('0.88'))
+split_inclusive("10.88", rate="0.0875")  # Split(price=Decimal('10.00'), tax=Decimal('0.88'))
 
 # Partial refunds: prorated cumulatively, so they always add up to exactly the tax collected.
-refund_tax(sale_amount="10.00", sale_tax="0.88", refund_amount="3.33")                               # 0.29
-refund_tax(sale_amount="10.00", sale_tax="0.88", refund_amount="6.67", previously_refunded="3.33")   # 0.59
+refund_tax(sale_amount="10.00", sale_tax="0.88", refund_amount="3.33")  # 0.29
+refund_tax(sale_amount="10.00", sale_tax="0.88", refund_amount="6.67", previously_refunded="3.33")  # 0.59
 ```
 
 Property-based tests (Hypothesis) check these invariants across thousands of random orders
