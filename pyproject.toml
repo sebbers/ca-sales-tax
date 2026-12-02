@@ -38,13 +38,14 @@ dev = [
   "ruff>=0.6",
 ]
 build = ["openpyxl>=3.1"]
+demo = ["fastapi>=0.115", "uvicorn[standard]>=0.30"]
 
 [build-system]
 requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.sdist]
-exclude = ["sources", ".github"]
+exclude = ["sources", ".github", "demo"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -55,7 +56,7 @@ addopts = "-m 'not live'"
 
 [tool.mypy]
 strict = true
-files = ["src", "tests", "scripts"]
+files = ["src", "tests", "scripts", "demo"]
 
 [[tool.mypy.overrides]]
 module = ["openpyxl", "respx"]

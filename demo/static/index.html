@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ca-sales-tax · California sales tax by address</title>
+  <meta name="description" content="Demo of ca-sales-tax, an open-source Python package that finds California sales tax rates by address and double-checks them.">
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <aside class="panel">
+    <header>
+      <h1><span class="mono">ca-sales-tax</span> demo</h1>
+      <p class="lede">California sales tax by street address, checked against an independent geocoder and the state's boundary map. Search, or click anywhere on the map.</p>
+    </header>
+
+    <form id="lookup-form" autocomplete="on">
+      <label>Street address
+        <input name="street" id="street" required maxlength="200" placeholder="8500 Sunset Blvd" autocomplete="address-line1">
+      </label>
+      <div class="row">
+        <label class="grow">City
+          <input name="city" id="city" maxlength="100" placeholder="Los Angeles" autocomplete="address-level2">
+        </label>
+        <label class="zip">ZIP
+          <input name="zip" id="zip" maxlength="10" inputmode="numeric" placeholder="90069" autocomplete="postal-code">
+        </label>
+      </div>
+      <button type="submit" id="submit">Find rate</button>
+    </form>
+
+    <div class="examples" aria-label="Examples">
+      <span class="examples-label">Try a tricky one:</span>
+      <button type="button" class="chip" data-street="8500 Sunset Blvd" data-city="Los Angeles" data-zip="90069" title="Mailed to Los Angeles, taxed by West Hollywood">LA address, WeHo rate</button>
+      <button type="button" class="chip" data-street="4801 E 3rd St" data-city="Los Angeles" data-zip="90022" title="Mailed to Los Angeles, but unincorporated">Unincorporated East LA</button>
+      <button type="button" class="chip" data-street="1 Nowhere Rd" data-city="Fakeville" data-zip="99999" title="The state's own geocoder matches this to Bakersfield">Made-up address</button>
+      <button type="button" class="chip" data-street="PO Box 123" data-city="Sacramento" data-zip="95812">PO box</button>
+    </div>
+
+    <section id="result" class="card" hidden aria-live="polite"></section>
+
+    <section id="calc" class="card calc" hidden>
+      <h2>Tax on a sale</h2>
+      <div class="row">
+        <label class="grow">Price
+          <input id="amount" inputmode="decimal" value="100.00" maxlength="16">
+        </label>
+        <label class="grow">Refund part
+          <input id="refund" inputmode="decimal" placeholder="optional" maxlength="16">
+        </label>
+      </div>
+      <dl id="calc-out"></dl>
+      <p class="fine">Rounded half-up to the cent. Partial refunds are prorated so that, together, they return exactly the tax collected.</p>
+    </section>
+
+    <footer>
+      <p>
+        <a href="https://github.com/sebbers/ca-sales-tax">Source on GitHub</a> ·
+        <code>pip install ca-sales-tax</code>
+      </p>
+      <p class="fine">
+        Rates and boundaries: California Department of Tax and Fee Administration open data.
+        Geocoding: US Census Bureau. Map: © OpenStreetMap contributors.
+        Not affiliated with either agency, and not tax advice.
+      </p>
+    </footer>
+  </aside>
+
+  <main id="map" aria-label="Map of California. Click to find the rate at a point."></main>
+
+  <script src="/static/vendor/leaflet/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

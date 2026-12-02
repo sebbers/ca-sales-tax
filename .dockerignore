@@ -1,0 +1,11 @@
+.venv
+.git
+.github
+.hypothesis
+.mypy_cache
+.ruff_cache
+.pytest_cache
+dist
+sources
+tests
+**/__pycache__

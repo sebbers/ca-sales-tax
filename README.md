@@ -17,6 +17,23 @@ City of Los Angeles rate (10.25%) and you under-collect by 0.75% on every order 
 there. California has over 500 local rates, and the mailing city often doesn't tell you
 which one applies.
 
+## Demo app
+
+![Demo: an address with a Los Angeles mailing city resolved to West Hollywood, with its boundary shaded on a map](docs/demo.jpg)
+
+`demo/` has a small web app built on the package. You can search an address or click
+anywhere on the map. It shows the rate, the checks behind it, and the boundary of the
+jurisdiction, from CDTFA's public
+[sales-tax jurisdiction layer](https://services6.arcgis.com/snwvZ3EmaoXJiugR/arcgis/rest/services/City_and_County_Boundary_Line_Changes/FeatureServer/0).
+The layer's jurisdiction ID is compared with the rate's tax area code, which gives one more
+independent check.
+
+```console
+uv run --group demo uvicorn demo.app:app --reload     # http://127.0.0.1:8000
+```
+
+It also deploys to Fly.io as is (`fly.toml`, `demo/Dockerfile`).
+
 ## Why another tax lookup
 
 The state's tax agency (CDTFA) runs a free rate API. Calling it directly has traps:
