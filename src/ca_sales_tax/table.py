@@ -118,7 +118,7 @@ def _editions() -> dict[date, str]:
 @cache
 def _load(effective: date) -> RateTable:
     name = _editions()[effective]
-    text = resources.files("ca_sales_tax").joinpath("data", name).read_text(encoding="utf-8")
+    text = resources.files("ca_sales_tax").joinpath("data").joinpath(name).read_text(encoding="utf-8")
     rows = tuple(
         _Row(r["location"], Decimal(r["rate"]) if r["rate"] else None, r["county"], r["type"])
         for r in csv.DictReader(text.splitlines())
