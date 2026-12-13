@@ -64,6 +64,21 @@ def _client_ip(request: Request) -> str:
 
 
 @app.middleware("http")
+async def revalidate_pages(request: Request, call_next: Any) -> Any:
+    """Make browsers check for a newer page, script or data file on every visit.
+
+    Without this, browsers reuse a cached app.js after a deploy and miss new features.
+    The ETag check makes an unchanged file a cheap 304. Vendored libraries never change
+    in place, so they keep normal caching.
+    """
+    response = await call_next(request)
+    path = request.url.path
+    if path == "/" or (path.startswith("/static/") and not path.startswith("/static/vendor/")):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
+@app.middleware("http")
 async def rate_limit(request: Request, call_next: Any) -> Any:
     if request.url.path.startswith("/api/"):
         now = time.monotonic()

@@ -163,3 +163,9 @@ def test_heatmap_file_is_served_compressed(client: TestClient) -> None:
     assert body["type"] == "FeatureCollection" and body["metadata"]["rates_as_of"]
     # Small API responses aren't worth compressing.
     assert "content-encoding" not in client.get("/healthz", headers={"Accept-Encoding": "gzip"}).headers
+
+
+def test_pages_and_scripts_revalidate_but_vendor_caches(client: TestClient) -> None:
+    assert client.get("/").headers["cache-control"] == "no-cache"
+    assert client.get("/static/app.js").headers["cache-control"] == "no-cache"
+    assert "cache-control" not in client.get("/static/vendor/leaflet/leaflet.js").headers
