@@ -17,6 +17,10 @@ City of Los Angeles rate (10.25%) and you under-collect by 0.75% on every order 
 there. California has over 500 local rates, and the mailing city often doesn't tell you
 which one applies.
 
+## Why this exists
+
+Built from scratch, based on a problem I've solved at work: charging California sales tax in Digital Anarchy's online store across checkout, renewals, refunds and tax-return reporting, with the rate looked up by street address from CDTFA and a ZIP-code table as the fallback. That work lives in a Node.js backend; this package was a chance to build the rate lookup and the cent-exact tax math again in Python, as a standalone library, with an independent geocoder checking every answer. It contains none of Digital Anarchy's code.
+
 ## Demo app
 
 ![Demo: an address with a Los Angeles mailing city resolved to West Hollywood, with its boundary shaded on a map](docs/demo.jpg)
