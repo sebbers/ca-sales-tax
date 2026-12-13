@@ -153,3 +153,13 @@ def test_page_and_assets(client: TestClient) -> None:
     assert client.get("/static/app.js").status_code == 200
     assert client.get("/static/vendor/leaflet/leaflet.js").status_code == 200
     assert client.get("/healthz").json()["status"] == "ok"
+
+
+def test_heatmap_file_is_served_compressed(client: TestClient) -> None:
+    r = client.get("/static/heatmap.geojson", headers={"Accept-Encoding": "gzip"})
+    assert r.status_code == 200
+    assert r.headers["content-encoding"] == "gzip"
+    body = r.json()  # the test client decompresses
+    assert body["type"] == "FeatureCollection" and body["metadata"]["rates_as_of"]
+    # Small API responses aren't worth compressing.
+    assert "content-encoding" not in client.get("/healthz", headers={"Accept-Encoding": "gzip"}).headers

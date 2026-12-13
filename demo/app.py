@@ -20,6 +20,7 @@ from typing import Any
 
 import httpx
 from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -48,6 +49,8 @@ CA_LNG = (-124.6, -114.0)
 RATE_LIMIT = 30  # requests per minute per client, to be gentle with the public services
 
 app = FastAPI(title="ca-sales-tax demo", version=__version__, docs_url=None, redoc_url=None)
+# The heatmap file is ~1.8 MB of GeoJSON and compresses to a fifth of that.
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 lookup = TaxRateLookup(fallback=True)
 http = httpx.Client(timeout=20.0, headers={"User-Agent": USER_AGENT})
 

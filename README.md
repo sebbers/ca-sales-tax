@@ -40,6 +40,23 @@ independent check.
 uv run --group demo uvicorn demo.app:app --reload     # http://127.0.0.1:8000
 ```
 
+The map opens with a rate heatmap: every city with its own district taxes, and each county's
+unincorporated area, shaded by its total rate, with a legend and a tooltip on hover or tap.
+Switch it off with the "Shade by tax rate" box. Its data is one precomputed file,
+`demo/static/heatmap.geojson` (about 1.8 MB, 0.36 MB gzipped), so visitors never call ArcGIS
+for it. It joins the boundary layer above to the bundled CDTFA rate table by city and county
+name. Rebuild it when a new rate table is added (the next one takes effect 2027-01-01) or the
+boundaries change:
+
+```console
+uv run python scripts/build_heatmap.py                  # rates in effect today
+uv run python scripts/build_heatmap.py --on 2027-01-01  # rates in effect on a date
+```
+
+The script reports any polygon whose name didn't match the table; those are drawn grey as
+"no data". The heatmap shows city and county rates only, so special districts covering just
+part of a city aren't in it. The point lookup still gives the exact rate.
+
 It also deploys to Fly.io as is (`fly.toml`, `demo/Dockerfile`).
 
 ## Why another tax lookup

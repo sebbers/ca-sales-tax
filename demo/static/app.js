@@ -3,6 +3,8 @@
 // ---- Map -------------------------------------------------------------------
 
 const map = L.map("map", { zoomControl: true }).setView([37.2, -119.5], 6);
+// A phone-sized map is too small to show the whole state at zoom 6.
+if (window.matchMedia("(max-width: 760px)").matches) map.fitBounds([[32.5, -124.4], [42.0, -114.1]]);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -16,12 +18,19 @@ function placeMarker(lat, lng) {
   else marker = L.marker([lat, lng], { keyboard: false }).addTo(map);
 }
 
+// The looked-up jurisdiction is drawn in its own pane, above the heatmap.
+map.createPane("highlight").style.zIndex = 450;
+
+function areaStyle() {
+  // Over the heatmap a fill would hide the rate colors, so only the outline is drawn.
+  return heatOn()
+    ? { color: "#111827", weight: 3, fill: false }
+    : { color: "#0f766e", weight: 2, fillColor: "#0f766e", fillOpacity: 0.12 };
+}
+
 function drawArea(geometry) {
   if (area) area.remove();
-  area = L.geoJSON(geometry, {
-    style: { color: "#0f766e", weight: 2, fillColor: "#0f766e", fillOpacity: 0.12 },
-    interactive: false,
-  }).addTo(map);
+  area = L.geoJSON(geometry, { style: areaStyle, interactive: false, pane: "highlight" }).addTo(map);
   return area;
 }
 
@@ -281,4 +290,139 @@ function recalc() {
 }
 
 $("amount").addEventListener("input", recalc);
+
+// ---- Heatmap ---------------------------------------------------------------
+// A precomputed file (scripts/build_heatmap.py) of every jurisdiction polygon with its total
+// rate from CDTFA's published table. Loaded the first time the heatmap is switched on.
+
+// Viridis, light to dark: sequential and readable with the common kinds of color blindness.
+const HEAT_COLORS = ["#fde725", "#b5de2b", "#6ece58", "#35b779", "#1f9e89", "#26828e", "#31688e", "#3e4989", "#482878", "#440154"];
+const NO_DATA = "#9ca3af";
+const heatRenderer = L.canvas({ padding: 0.5 });
+let heat = null;        // the L.geoJSON layer, once loaded
+let heatMeta = null;
+let heatLoading = null;
+
+const heatToggle = L.control({ position: "topright" });
+heatToggle.onAdd = () => {
+  const box = L.DomUtil.create("div", "map-card heat-toggle");
+  box.innerHTML = '<label class="switch"><input type="checkbox" id="heat-on"> <span>Shade by tax rate</span></label>';
+  L.DomEvent.disableClickPropagation(box);
+  return box;
+};
+heatToggle.addTo(map);
+
+const heatCheckbox = $("heat-on");
+function heatOn() { return heatCheckbox.checked; }
+
+function binIndex(rate) {
+  const r = Number(rate);
+  const edges = heatMeta.bins.map(Number);
+  for (let i = edges.length - 2; i >= 0; i--) if (r >= edges[i] - 1e-9) return Math.min(i, HEAT_COLORS.length - 1);
+  return 0;
+}
+
+function heatOpacity() {
+  // Strong at state scale; lighter up close so streets stay readable.
+  const z = map.getZoom();
+  return z <= 9 ? 0.78 : z >= 13 ? 0.4 : 0.78 - (z - 9) * 0.095;
+}
+
+function heatStyle(feature) {
+  const rate = feature.properties.rate;
+  return {
+    fillColor: rate === null ? NO_DATA : HEAT_COLORS[binIndex(rate)],
+    fillOpacity: heatOpacity(),
+    color: "#ffffff",
+    weight: 0.6,
+    opacity: 0.7,
+  };
+}
+
+function heatTooltip(layer) {
+  const p = layer.feature.properties;
+  return el("div", { class: "heat-tip" },
+    el("b", {}, p.name),
+    el("span", {}, p.kind === "city" ? `${p.county} County` : "County rate"),
+    el("span", { class: "heat-tip-rate" }, p.rate === null ? "No data" : pct(p.rate)));
+}
+
+const legend = L.control({ position: "bottomright" });
+legend.onAdd = () => {
+  const box = L.DomUtil.create("div", "map-card legend");
+  L.DomEvent.disableClickPropagation(box);
+  L.DomEvent.disableScrollPropagation(box);
+  return box;
+};
+
+function fmtPct(x) { return (Number(x) * 100).toFixed(2); }
+
+function fmtDate(iso) {
+  const d = new Date(iso + "T12:00:00");
+  return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+}
+
+function renderLegend() {
+  const box = legend.getContainer();
+  const edges = heatMeta.bins;
+  const rows = [];
+  for (let i = 0; i < edges.length - 1; i++) {
+    const lo = fmtPct(edges[i]);
+    const last = i === edges.length - 2;
+    const hi = last ? fmtPct(heatMeta.max_rate) : fmtPct(Number(edges[i + 1]) - 0.0001);
+    const label = lo === hi ? `${lo}%` : `${lo} – ${hi}%`;
+    rows.push(el("li", {}, el("i", { class: "swatch", style: `background:${HEAT_COLORS[i]}` }), label));
+  }
+  if (heatMeta.unjoined) rows.push(el("li", {}, el("i", { class: "swatch", style: `background:${NO_DATA}` }), "No data"));
+  const details = el("details", {},
+    el("summary", {}, "Total sales tax rate"),
+    el("ul", { class: "legend-rows" }, ...rows),
+    el("p", { class: "legend-note" }, `Rates as of ${fmtDate(heatMeta.rates_as_of)}. City and county rates from CDTFA; special districts covering only part of a city aren't shown.`));
+  details.open = !window.matchMedia("(max-width: 760px)").matches;
+  box.replaceChildren(details);
+}
+
+async function loadHeat() {
+  const resp = await fetch("/static/heatmap.geojson");
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  const data = await resp.json();
+  heatMeta = data.metadata;
+  heat = L.geoJSON(data, {
+    renderer: heatRenderer,
+    style: heatStyle,
+    onEachFeature: (feature, layer) => {
+      layer.bindTooltip(heatTooltip, { sticky: true, direction: "top", offset: [0, -8], className: "heat-tooltip" });
+      // A tap has no hover, so show the tooltip where the map was tapped too.
+      layer.on("click", (e) => layer.openTooltip(e.latlng));
+    },
+  });
+}
+
+async function setHeat(on) {
+  heatCheckbox.checked = on;
+  if (on) {
+    if (!heat) {
+      heatLoading = heatLoading || loadHeat();
+      try { await heatLoading; } catch (err) {
+        heatLoading = null;
+        heatCheckbox.checked = false;
+        heatCheckbox.parentElement.title = `Couldn't load the heatmap (${err.message})`;
+        return;
+      }
+      if (!heatCheckbox.checked) return; // switched off while loading
+    }
+    heat.addTo(map);
+    legend.addTo(map);
+    renderLegend();
+  } else {
+    if (heat) heat.remove();
+    legend.remove();
+  }
+  if (area) area.setStyle(areaStyle);
+}
+
+heatCheckbox.addEventListener("change", () => setHeat(heatCheckbox.checked));
+map.on("zoomend", () => { if (heat && heatOn()) heat.setStyle(heatStyle); });
+
+setHeat(true);
 $("refund").addEventListener("input", recalc);
