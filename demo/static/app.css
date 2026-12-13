@@ -141,3 +141,10 @@ a { color: var(--accent); }
   .panel { border-right: 0; border-bottom: 1px solid var(--line); order: 1; }
   #map { order: 2; height: 55vh; }
 }
+
+.about { margin: 10px 0 2px; font-size: 0.85rem; line-height: 1.5; }
+.about summary { cursor: pointer; font-weight: 600; }
+.about p { margin: 8px 0; color: var(--muted); }
+.about-links { margin: 4px 0 0; padding-left: 18px; }
+.about-links li { margin: 2px 0; }
+.about-links-label { margin-bottom: 0 !important; }

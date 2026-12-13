@@ -15,6 +15,22 @@
       <p class="lede">California sales tax by street address, checked against an independent geocoder and the state's boundary map. Search, or click anywhere on the map.</p>
     </header>
 
+    <details class="about">
+      <summary>What is this, and why does it exist?</summary>
+      <p>California's sales tax isn't one rate. Every sale pays the 7.25% statewide base, plus any local district taxes where the buyer is, so the total runs from 7.25% to over 10% depending on the exact location.</p>
+      <p>The catch: a mailing address doesn't tell you the taxing jurisdiction. Plenty of "Los Angeles" addresses are actually in West Hollywood or in unincorporated county land, at a different rate. An online store that ships to California has to charge the rate where the order is delivered, so it needs the street address resolved to the right jurisdiction, not the city name.</p>
+      <p>I built this package from scratch after adding California sales tax to an online store's checkout, renewals and refunds. It looks up the rate from the state's own data, double-checks the address with the US Census geocoder, and refuses to guess when an address sits on a boundary. <a href="https://sebbers.github.io/ca-sales-tax-agents.html">How the store work was built</a>.</p>
+      <p class="about-links-label">Sources from the California Department of Tax and Fee Administration (CDTFA):</p>
+      <ul class="about-links">
+        <li><a href="https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm">Sales and use tax rate information</a></li>
+        <li><a href="https://www.cdtfa.ca.gov/taxes-and-fees/rates.aspx">Current rates by city and county</a></li>
+        <li><a href="https://maps.cdtfa.ca.gov/">Find a rate by address (CDTFA's own tool)</a></li>
+        <li><a href="https://www.cdtfa.ca.gov/formspubs/pub105/">Publication 105: district taxes and sales delivered in California</a></li>
+        <li><a href="https://www.cdtfa.ca.gov/industry/wayfair.htm">Tax collection for out-of-state sellers (the Wayfair decision)</a></li>
+        <li><a href="https://www.cdtfa.ca.gov/dataportal/">CDTFA open data portal</a>, the source of the rates and boundaries here</li>
+      </ul>
+    </details>
+
     <form id="lookup-form" autocomplete="on">
       <label>Street address
         <input name="street" id="street" required maxlength="200" placeholder="8500 Sunset Blvd" autocomplete="address-line1">
