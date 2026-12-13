@@ -3,6 +3,8 @@
 California sales tax rates by street address, checked twice, plus the cent-exact math for
 charging and refunding the tax.
 
+**Live demo:** https://ca-sales-tax-demo.fly.dev
+
 ```console
 $ ca-sales-tax lookup "8500 Sunset Blvd" --city "Los Angeles" --zip 90069
 Matched:  8500 W SUNSET BLVD, LOS ANGELES, CA, 90069
@@ -24,6 +26,8 @@ Built from scratch, based on a problem I've solved at work: charging California 
 ## Demo app
 
 ![Demo: an address with a Los Angeles mailing city resolved to West Hollywood, with its boundary shaded on a map](docs/demo.jpg)
+
+Live demo: https://ca-sales-tax-demo.fly.dev
 
 `demo/` has a small web app built on the package. You can search an address or click
 anywhere on the map. It shows the rate, the checks behind it, and the boundary of the
